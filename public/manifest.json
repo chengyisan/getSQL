@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "getSQL",
+  "version": "0.1.0",
+  "description": "根据输入条件生成 SQL 语句的 Chrome 插件",
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background/serviceWorker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "src/sidePanel/index.html"
+  },
+  "action": {
+    "default_title": "getSQL - SQL 生成器",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": {
+    "128": "icons/icon.svg"
+  }
+}
