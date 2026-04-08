@@ -8,30 +8,20 @@
 
     <!-- 主内容区 -->
     <main class="app-main">
-      <!-- 输入区占位 -->
+      <!-- 输入区 -->
       <section class="section input-section">
         <div class="section-header">
           <h2 class="section-title">输入条件</h2>
         </div>
-        <div class="placeholder-box">
-          <el-icon :size="48" color="#909399">
-            <Edit />
-          </el-icon>
-          <p>输入表单组件（待实现）</p>
-        </div>
+        <InputForm @generate="handleGenerate" />
       </section>
 
-      <!-- SQL 展示区占位 -->
+      <!-- SQL 展示区 -->
       <section class="section sql-section">
         <div class="section-header">
           <h2 class="section-title">生成的 SQL</h2>
         </div>
-        <div class="placeholder-box">
-          <el-icon :size="48" color="#909399">
-            <Document />
-          </el-icon>
-          <p>SQL 展示组件（待实现）</p>
-        </div>
+        <SQLDisplay :result="sqlResult" />
       </section>
 
       <!-- 历史记录占位 -->
@@ -51,7 +41,18 @@
 </template>
 
 <script setup lang="ts">
-import { Edit, Document, Clock } from '@element-plus/icons-vue'
+import { ref } from 'vue'
+import { Clock } from '@element-plus/icons-vue'
+import InputForm from './components/inputForm.vue'
+import SQLDisplay from './components/sqlDisplay.vue'
+import { generateSQL } from '../utils/sqlGenerator'
+import type { FormInput, SQLResult } from '../types'
+
+const sqlResult = ref<SQLResult | null>(null)
+
+const handleGenerate = (input: FormInput) => {
+  sqlResult.value = generateSQL(input)
+}
 </script>
 
 <style scoped>
