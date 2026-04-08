@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path'
-import { readFileSync, writeFileSync, rmSync, copyFileSync } from 'fs'
+import { readFileSync, writeFileSync, rmSync } from 'fs'
 
 const targetBrowser = process.env.TARGET_BROWSER ?? 'chrome'
 const outDir = `dist/${targetBrowser}`
@@ -16,7 +16,7 @@ export default defineConfig({
       // Vite 对 HTML 入口的处理在 Rollup 之外，generateBundle 无法拦截，
       // 因此在 closeBundle 阶段读取 HTML、修正资源引用路径后写入正确位置，并清理残留的 src/ 目录
       name: 'moveSidePanelHtml',
-      closeBundle() {
+      writeBundle() {
         const src = resolve(__dirname, `${outDir}/src/sidePanel/index.html`)
         const dest = resolve(__dirname, `${outDir}/sidePanel/index.html`)
         const html = readFileSync(src, 'utf-8')
@@ -24,11 +24,6 @@ export default defineConfig({
         writeFileSync(dest, html, 'utf-8')
         // 清理 Vite 保留的 src/ 目录结构
         rmSync(resolve(__dirname, `${outDir}/src`), { recursive: true, force: true })
-        // 显式复制 manifest.json，确保 Chrome 插件加载时文件存在且完整
-        copyFileSync(
-          resolve(__dirname, 'public/manifest.json'),
-          resolve(__dirname, `${outDir}/manifest.json`)
-        )
       },
     },
   ],

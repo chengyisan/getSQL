@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && npm run build:chrome",
-    "build:chrome": "cross-env TARGET_BROWSER=chrome vite build",
+    "build": "vue-tsc -b && npm run build:chrome && npm run build:edge",
+    "build:chrome": "cross-env TARGET_BROWSER=chrome vite build && node -e \"require('fs').copyFileSync('public/manifest.json','dist/chrome/manifest.json')\"",
+    "build:edge": "cross-env TARGET_BROWSER=edge vite build && node -e \"require('fs').copyFileSync('public/manifest.json','dist/edge/manifest.json')\"",
     "preview": "vite preview"
   },
   "dependencies": {
