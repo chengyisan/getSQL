@@ -1,20 +1,64 @@
 <template>
   <el-form label-position="top" @submit.prevent="handleGenerate">
+    <!-- 操作类型 -->
+    <el-form-item label="操作类型">
+      <el-radio-group v-model="formData.operationType">
+        <el-radio-button value="SELECT">SELECT</el-radio-button>
+        <el-radio-button value="INSERT">INSERT</el-radio-button>
+        <el-radio-button value="UPDATE">UPDATE</el-radio-button>
+        <el-radio-button value="DELETE">DELETE</el-radio-button>
+      </el-radio-group>
+    </el-form-item>
+
     <!-- 表名 -->
     <el-form-item label="表名" required>
       <el-input v-model="formData.tableName" placeholder="例如：users" />
     </el-form-item>
 
-    <!-- 查询字段 -->
-    <el-form-item label="查询字段">
+    <!-- SELECT：查询字段 -->
+    <el-form-item v-if="isSelect" label="查询字段">
       <el-input
         v-model="fieldsText"
         placeholder="逗号分隔，留空或 * 表示全部字段"
       />
     </el-form-item>
 
-    <!-- WHERE 条件 -->
-    <el-form-item label="WHERE 条件">
+    <!-- INSERT / UPDATE：字段-值对 -->
+    <el-form-item
+      v-if="isInsert || isUpdate"
+      :label="isInsert ? '插入数据' : '更新数据'"
+    >
+      <div class="value-pairs-list">
+        <div
+          v-for="(pair, index) in formData.valuePairs"
+          :key="index"
+          class="value-pair-row"
+        >
+          <el-input
+            v-model="pair.field"
+            placeholder="字段名"
+            class="pair-field"
+          />
+          <el-input
+            v-model="pair.value"
+            placeholder="值"
+            class="pair-value"
+          />
+          <el-button
+            :icon="Delete"
+            type="danger"
+            text
+            @click="removeValuePair(index)"
+          />
+        </div>
+      </div>
+      <el-button type="primary" text :icon="Plus" @click="addValuePair">
+        添加字段
+      </el-button>
+    </el-form-item>
+
+    <!-- SELECT / UPDATE / DELETE：WHERE 条件 -->
+    <el-form-item v-if="!isInsert" label="WHERE 条件">
       <div class="conditions-list">
         <div
           v-for="(condition, index) in formData.conditions"
@@ -56,8 +100,8 @@
       </el-button>
     </el-form-item>
 
-    <!-- ORDER BY -->
-    <el-form-item label="排序">
+    <!-- SELECT：ORDER BY -->
+    <el-form-item v-if="isSelect" label="排序">
       <div class="order-row">
         <el-input
           v-model="formData.orderBy"
@@ -75,8 +119,8 @@
       </div>
     </el-form-item>
 
-    <!-- LIMIT -->
-    <el-form-item label="限制数量">
+    <!-- SELECT：LIMIT -->
+    <el-form-item v-if="isSelect" label="限制数量">
       <el-input-number
         v-model="formData.limit"
         :min="0"
@@ -104,7 +148,7 @@
 <script setup lang="ts">
 import { reactive, computed } from 'vue'
 import { Plus, Delete } from '@element-plus/icons-vue'
-import type { FormInput, ConditionOperator, WhereCondition } from '../../types'
+import type { FormInput, ConditionOperator, WhereCondition, SQLOperationType } from '../../types'
 
 const emit = defineEmits<{
   generate: [input: FormInput]
@@ -117,14 +161,25 @@ const operators: ConditionOperator[] = [
 const isNullOperator = (op: ConditionOperator) =>
   op === 'IS NULL' || op === 'IS NOT NULL'
 
+interface ValuePair {
+  field: string
+  value: string
+}
+
 const formData = reactive({
+  operationType: 'SELECT' as SQLOperationType,
   tableName: '',
   fieldsText: '',
   conditions: [] as WhereCondition[],
+  valuePairs: [] as ValuePair[],
   orderBy: '',
   orderDirection: 'ASC' as 'ASC' | 'DESC',
   limit: undefined as number | undefined,
 })
+
+const isSelect = computed(() => formData.operationType === 'SELECT')
+const isInsert = computed(() => formData.operationType === 'INSERT')
+const isUpdate = computed(() => formData.operationType === 'UPDATE')
 
 const fieldsText = computed({
   get: () => formData.fieldsText,
@@ -139,17 +194,36 @@ const removeCondition = (index: number) => {
   formData.conditions.splice(index, 1)
 }
 
+const addValuePair = () => {
+  formData.valuePairs.push({ field: '', value: '' })
+}
+
+const removeValuePair = (index: number) => {
+  formData.valuePairs.splice(index, 1)
+}
+
+/** 将 valuePairs 数组转为 Record<string, string> */
+const buildValues = (): Record<string, string> => {
+  const result: Record<string, string> = {}
+  for (const pair of formData.valuePairs) {
+    if (pair.field.trim()) {
+      result[pair.field.trim()] = pair.value
+    }
+  }
+  return result
+}
+
 const handleGenerate = () => {
   const fields = formData.fieldsText.trim()
     ? formData.fieldsText.split(',').map((f) => f.trim()).filter(Boolean)
     : ['*']
 
   const input: FormInput = {
-    operationType: 'SELECT',
+    operationType: formData.operationType,
     tableName: formData.tableName.trim(),
     fields,
     conditions: formData.conditions.filter((c) => c.field.trim() !== ''),
-    values: {},
+    values: buildValues(),
     orderBy: formData.orderBy.trim() || undefined,
     orderDirection: formData.orderDirection,
     limit: formData.limit,
@@ -198,5 +272,25 @@ const handleGenerate = () => {
 .order-direction {
   flex: 1;
   min-width: 120px;
+}
+
+.value-pairs-list {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.value-pair-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pair-field {
+  flex: 1;
+}
+
+.pair-value {
+  flex: 1;
 }
 </style>
