@@ -37,17 +37,20 @@
           <el-input
             v-model="pair.field"
             placeholder="字段名"
+            :aria-label="`第 ${index + 1} 行的字段名`"
             class="pair-field"
           />
           <el-input
             v-model="pair.value"
             placeholder="值"
+            :aria-label="`第 ${index + 1} 行的值`"
             class="pair-value"
           />
           <el-button
             :icon="Delete"
             type="danger"
             text
+            :aria-label="`删除第 ${index + 1} 行数据`"
             @click="removeValuePair(index)"
           />
         </div>
@@ -68,10 +71,12 @@
           <el-input
             v-model="condition.field"
             placeholder="字段名"
+            :aria-label="`第 ${index + 1} 个条件的字段名`"
             class="condition-field"
           />
           <el-select
             v-model="condition.operator"
+            :aria-label="`第 ${index + 1} 个条件的操作符`"
             class="condition-operator"
           >
             <el-option
@@ -85,12 +90,14 @@
             v-if="!isNullOperator(condition.operator)"
             v-model="condition.value"
             placeholder="值"
+            :aria-label="`第 ${index + 1} 个条件的值`"
             class="condition-value"
           />
           <el-button
             :icon="Delete"
             type="danger"
             text
+            :aria-label="`删除第 ${index + 1} 个条件`"
             @click="removeCondition(index)"
           />
         </div>
@@ -246,13 +253,18 @@ const handleGenerate = () => {
   margin-bottom: 8px;
 }
 
+.condition-row :deep(.el-button) {
+  min-width: 36px;
+  min-height: 36px;
+}
+
 .condition-field {
   flex: 2;
 }
 
 .condition-operator {
   flex: 1.5;
-  min-width: 110px;
+  min-width: 90px;
 }
 
 .condition-value {
@@ -284,6 +296,11 @@ const handleGenerate = () => {
   gap: 8px;
   align-items: center;
   margin-bottom: 8px;
+}
+
+.value-pair-row :deep(.el-button) {
+  min-width: 36px;
+  min-height: 36px;
 }
 
 .pair-field {

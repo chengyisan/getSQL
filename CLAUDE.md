@@ -39,5 +39,31 @@ Vite 配置了自定义 `rollupOptions` 将两个入口分别输出到 `sidePane
 ## 开发规范
 
 - 目录名、文件名统一使用 **camelCase** 驼峰命名（框架强制要求的除外）
+- Vue 组件文件使用 **PascalCase** 大驼峰命名（如 `InputForm.vue`、`SqlDisplay.vue`）
 - Vue 组件使用 Composition API + `<script setup lang="ts">`
 - 详细需求和分阶段开发计划见 `docs/SPEC.md`
+- 设计上下文详见 `.impeccable.md`
+
+## Design Context
+
+### Users
+
+团队内部工具，各种角色都会使用。在浏览器侧边栏中快速生成 SQL，需要简单直观、零学习成本。
+
+### Brand Personality
+
+简洁、友好、轻松 — 像 Notion 那样的现代感
+
+### Design Principles
+
+1. 空间即层次 — 用间距和留白建立视觉层级
+2. 内容优先 — 侧边栏空间有限（~360px），每个像素为功能服务
+3. 一致的节奏 — 统一间距系统（8px 基准）
+4. 克制的装饰 — 颜色和阴影只在需要引导注意力时使用
+5. 即时可用 — 表单紧凑但不拥挤，操作路径短
+
+### Theme
+
+亮色 + 暗色，跟随系统自动切换
+
+- 设计上下文详见 `.impeccable.md`

@@ -12,8 +12,13 @@
       <section class="section input-section">
         <div class="section-header">
           <h2 class="section-title">输入条件</h2>
+          <el-radio-group v-model="inputMode" size="small" class="mode-switch" aria-label="输入方式">
+            <el-radio-button value="form">表单</el-radio-button>
+            <el-radio-button value="natural">自然语言</el-radio-button>
+          </el-radio-group>
         </div>
-        <InputForm @generate="handleGenerate" />
+        <InputForm v-if="inputMode === 'form'" @generate="handleGenerate" />
+        <NaturalInput v-else @generate="handleGenerate" />
       </section>
 
       <!-- SQL 展示区 -->
@@ -30,7 +35,7 @@
           <h2 class="section-title">历史记录</h2>
         </div>
         <div class="placeholder-box">
-          <el-icon :size="48" color="#909399">
+          <el-icon :size="48" class="icon-muted">
             <Clock />
           </el-icon>
           <p>历史记录组件（待实现）</p>
@@ -43,11 +48,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Clock } from '@element-plus/icons-vue'
-import InputForm from './components/inputForm.vue'
-import SQLDisplay from './components/sqlDisplay.vue'
+import InputForm from './components/InputForm.vue'
+import NaturalInput from './components/NaturalInput.vue'
+import SQLDisplay from './components/SQLDisplay.vue'
 import { generateSQL } from '../utils/sqlGenerator'
-import type { FormInput, SQLResult } from '../types'
+import type { FormInput, SQLResult, InputMode } from '../types'
 
+const inputMode = ref<InputMode>('form')
 const sqlResult = ref<SQLResult | null>(null)
 
 const handleGenerate = (input: FormInput) => {
@@ -60,52 +67,69 @@ const handleGenerate = (input: FormInput) => {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background-color: #f5f7fa;
+  background-color: var(--color-bg-page);
 }
 
 .app-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 20px;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  padding: 12px 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .app-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .app-subtitle {
-  margin: 4px 0 0 0;
-  font-size: 14px;
-  opacity: 0.9;
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-on-primary-secondary);
 }
 
 .app-main {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 12px;
+}
+
+/* 输入区紧凑，作为主交互区 */
+.input-section {
+  padding: 12px;
+  margin-bottom: 8px;
 }
 
 .section {
-  background: white;
+  background: var(--color-bg-card);
   border-radius: 8px;
   padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin-bottom: 12px;
+  border: 1px solid var(--color-border);
 }
 
 .section-header {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mode-switch {
+  flex-shrink: 0;
 }
 
 .section-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
-  color: #303133;
+  color: var(--color-text-secondary);
 }
 
 .placeholder-box {
@@ -113,15 +137,19 @@ const handleGenerate = (input: FormInput) => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px;
-  border: 2px dashed #dcdfe6;
-  border-radius: 8px;
-  color: #909399;
+  padding: 24px 16px;
+  background: var(--color-bg-page);
+  border-radius: 6px;
+  color: var(--color-text-muted);
   text-align: center;
 }
 
 .placeholder-box p {
-  margin: 12px 0 0 0;
-  font-size: 14px;
+  margin: 8px 0 0 0;
+  font-size: 13px;
+}
+
+.icon-muted {
+  color: var(--color-text-muted);
 }
 </style>
