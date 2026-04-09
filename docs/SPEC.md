@@ -188,6 +188,9 @@ getSQL/
 - SQL 优化建议
 - 多语言支持
 
+### 开发体验
+- **热更新支持（方案 B）**：集成 `@crxjs/vite-plugin`，实现 sidePanel Vue 组件 HMR 热替换、service worker 变更自动重载扩展。需确认与 Vite 8.x 的兼容性（可能需要 beta 版本）后实施。
+
 ## 非功能性需求
 
 ### 性能要求
