@@ -6,7 +6,11 @@ const targetBrowser = process.env.TARGET_BROWSER || 'chrome';
 const DIST_DIR = path.resolve(__dirname, `dist/${targetBrowser}`);
 const TEMP_DIR = `${DIST_DIR}_${Date.now()}`;
 const OLD_DIR = `${DIST_DIR}_old`;
-const MANIFEST_SRC = path.resolve(__dirname, 'public/manifest.json');
+// Firefox 使用独立的 manifest 文件
+const MANIFEST_SRC = path.resolve(
+  __dirname,
+  targetBrowser === 'firefox' ? 'public/manifest.firefox.json' : 'public/manifest.json'
+);
 
 const MAX_RETRIES = 10;
 const RETRY_INTERVAL_MS = 1500;

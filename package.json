@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "vite",
     "dev:chrome": "cross-env TARGET_BROWSER=chrome vite build --watch",
-    "build": "vue-tsc -b && npm run build:chrome && npm run build:edge",
+    "build": "vue-tsc -b && npm run build:chrome && npm run build:firefox",
     "build:chrome": "cross-env TARGET_BROWSER=chrome node safe-build.cjs",
-    "build:edge": "cross-env TARGET_BROWSER=edge node safe-build.cjs",
+    "build:firefox": "cross-env TARGET_BROWSER=firefox node safe-build.cjs",
     "preview": "vite preview"
   },
   "dependencies": {
