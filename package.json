@@ -7,8 +7,8 @@
     "dev": "vite",
     "dev:chrome": "cross-env TARGET_BROWSER=chrome vite build --watch",
     "build": "vue-tsc -b && npm run build:chrome && npm run build:edge",
-    "build:chrome": "cross-env TARGET_BROWSER=chrome vite build && node -e \"require('fs').copyFileSync('public/manifest.json','dist/chrome/manifest.json')\"",
-    "build:edge": "cross-env TARGET_BROWSER=edge vite build && node -e \"require('fs').copyFileSync('public/manifest.json','dist/edge/manifest.json')\"",
+    "build:chrome": "cross-env TARGET_BROWSER=chrome node safe-build.cjs",
+    "build:edge": "cross-env TARGET_BROWSER=edge node safe-build.cjs",
     "preview": "vite preview"
   },
   "dependencies": {

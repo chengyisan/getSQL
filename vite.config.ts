@@ -2,7 +2,7 @@
  * @Author: srcheng4 srcheng4@iflytek.com
  * @Date: 2026-04-08 13:59:07
  * @LastEditors: srcheng4 srcheng4@iflytek.com
- * @LastEditTime: 2026-04-09 10:26:25
+ * @LastEditTime: 2026-04-09 14:00:08
  * @FilePath: \getSQL\vite.config.ts
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -16,7 +16,7 @@ import { resolve } from 'path'
 import { readFileSync, writeFileSync, rmSync } from 'fs'
 
 const targetBrowser = process.env.TARGET_BROWSER ?? 'chrome'
-const outDir = `dist_${Date.now()}/${targetBrowser}`
+const outDir = process.env.CUSTOM_OUT_DIR || `dist/${targetBrowser}`
 
 // https://vite.dev/config/
 export default defineConfig({
