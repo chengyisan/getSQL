@@ -1,5 +1,94 @@
 @import "tailwindcss";
 
+/* ===== Design Tokens ===== */
+:root {
+  /* 品牌色 */
+  --color-primary: #667eea;
+  --color-primary-hover: #5a6fd6;
+  --color-primary-light: rgba(102, 126, 234, 0.08);
+
+  /* 背景 */
+  --color-bg-page: #f5f7fa;
+  --color-bg-card: #ffffff;
+  --color-bg-code: #1e1e1e;
+
+  /* 文字 */
+  --color-text-primary: #303133;
+  --color-text-secondary: #606266;
+  --color-text-muted: #6b6f76;
+  --color-text-on-primary: #ffffff;
+  --color-text-on-primary-secondary: #b3bdf2;
+  --color-text-code: #d4d4d4;
+
+  /* 边框 */
+  --color-border: #dcdfe6;
+  --color-border-light: #e4e7ed;
+
+  /* 阴影 */
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+  /* SQL 语法高亮 */
+  --color-sql-keyword: #569cd6;
+  --color-sql-string: #ce9178;
+  --color-sql-number: #b5cea8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #818cf8;
+    --color-primary-hover: #a5b4fc;
+    --color-primary-light: rgba(129, 140, 248, 0.12);
+
+    --color-bg-page: #1a1a2e;
+    --color-bg-card: #242438;
+    --color-bg-code: #16161e;
+
+    --color-text-primary: #e5e5e5;
+    --color-text-secondary: #a0a0b0;
+    --color-text-muted: #8b8ba0;
+    --color-text-on-primary: #ffffff;
+    --color-text-on-primary-secondary: #bcc3fb;
+    --color-text-code: #d4d4d4;
+
+    --color-border: #3a3a50;
+    --color-border-light: #2e2e42;
+
+    --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+    --color-sql-keyword: #7cacf8;
+    --color-sql-string: #e0a88a;
+    --color-sql-number: #c5deb8;
+  }
+}
+
+/* 暗色模式下覆盖 Element Plus 的 CSS 变量 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Element Plus 核心变量 */
+    --el-bg-color: #242438;
+    --el-bg-color-overlay: #2e2e42;
+    --el-bg-color-page: #1a1a2e;
+    --el-text-color-primary: #e5e5e5;
+    --el-text-color-regular: #a0a0b0;
+    --el-text-color-secondary: #8e8ea0;
+    --el-text-color-placeholder: #6b6b80;
+    --el-border-color: #3a3a50;
+    --el-border-color-light: #2e2e42;
+    --el-border-color-lighter: #2e2e42;
+    --el-fill-color: #2e2e42;
+    --el-fill-color-light: #242438;
+    --el-fill-color-lighter: #1a1a2e;
+    --el-fill-color-blank: #242438;
+    --el-color-primary: #818cf8;
+    --el-color-primary-light-3: rgba(129, 140, 248, 0.3);
+    --el-color-primary-light-5: rgba(129, 140, 248, 0.5);
+    --el-color-primary-light-7: rgba(129, 140, 248, 0.7);
+    --el-color-primary-light-9: rgba(129, 140, 248, 0.12);
+    --el-color-primary-dark-2: #a5b4fc;
+    --el-mask-color: rgba(0, 0, 0, 0.6);
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -7,6 +96,8 @@ body {
   min-height: 100vh;
   font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", Arial, sans-serif;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
 }
 
 #app {

@@ -1,17 +1,34 @@
+/*
+ * @Author: srcheng4 srcheng4@iflytek.com
+ * @Date: 2026-04-08 13:59:07
+ * @LastEditors: srcheng4 srcheng4@iflytek.com
+ * @LastEditTime: 2026-04-09 10:26:25
+ * @FilePath: \getSQL\vite.config.ts
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
+import AutoImport from 'unplugin-auto-import/vite'
+import Components from 'unplugin-vue-components/vite'
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import { resolve } from 'path'
 import { readFileSync, writeFileSync, rmSync } from 'fs'
 
 const targetBrowser = process.env.TARGET_BROWSER ?? 'chrome'
-const outDir = `dist/${targetBrowser}`
+const outDir = `dist_${Date.now()}/${targetBrowser}`
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     vue(),
     tailwindcss(),
+    AutoImport({
+      resolvers: [ElementPlusResolver()],
+    }),
+    Components({
+      resolvers: [ElementPlusResolver()],
+    }),
     {
       // Vite 对 HTML 入口的处理在 Rollup 之外，generateBundle 无法拦截，
       // 因此在 closeBundle 阶段读取 HTML、修正资源引用路径后写入正确位置，并清理残留的 src/ 目录
