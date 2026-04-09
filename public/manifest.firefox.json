@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "getSQL",
   "version": "1.0.0",
-  "description": "根据输入条件生成SQL语句的浏览器插件",
+  "description": "根据输入条件生成SQL语句",
   "browser_specific_settings": {
     "gecko": {
       "id": "shurencheng236@gmail.com",

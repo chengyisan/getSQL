@@ -53,7 +53,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         sidePanel: resolve(__dirname, 'src/sidePanel/index.html'),
-        serviceWorker: resolve(__dirname, 'src/background/serviceWorker.ts'),
+        serviceWorker: resolve(__dirname, `src/background/serviceWorker.${targetBrowser === 'firefox' ? 'firefox' : 'chrome'}.ts`),
       },
       output: {
         entryFileNames: (chunkInfo) => {

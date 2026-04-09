@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "getSQL",
   "version": "1.0.0",
-  "description": "根据输入条件生成SQL语句的浏览器插件",
+  "description": "根据输入条件生成SQL语句",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
