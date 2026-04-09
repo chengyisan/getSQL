@@ -29,36 +29,60 @@
         <SQLDisplay :result="sqlResult" />
       </section>
 
-      <!-- 历史记录占位 -->
+      <!-- 历史记录 -->
       <section class="section history-section">
         <div class="section-header">
           <h2 class="section-title">历史记录</h2>
+          <div class="history-switch">
+            <span class="switch-label">记录</span>
+            <el-switch v-model="historyEnabled" size="small" @change="handleSwitchChange" />
+          </div>
         </div>
-        <div class="placeholder-box">
-          <el-icon :size="48" class="icon-muted">
-            <Clock />
-          </el-icon>
-          <p>历史记录组件（待实现）</p>
-        </div>
+        <HistoryList ref="historyListRef" />
       </section>
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { Clock } from '@element-plus/icons-vue'
+import { ref, onMounted } from 'vue'
 import InputForm from './components/InputForm.vue'
 import NaturalInput from './components/NaturalInput.vue'
 import SQLDisplay from './components/SQLDisplay.vue'
+import HistoryList from './components/HistoryList.vue'
 import { generateSQL } from '../utils/sqlGenerator'
+import { saveHistoryItem, getHistoryEnabled, setHistoryEnabled } from '../utils/storage'
 import type { FormInput, SQLResult, InputMode } from '../types'
 
 const inputMode = ref<InputMode>('form')
 const sqlResult = ref<SQLResult | null>(null)
+const historyEnabled = ref(true)
+const historyListRef = ref<InstanceType<typeof HistoryList> | null>(null)
 
-const handleGenerate = (input: FormInput) => {
-  sqlResult.value = generateSQL(input)
+onMounted(async () => {
+  historyEnabled.value = await getHistoryEnabled()
+})
+
+const handleSwitchChange = (value: boolean | string | number) => {
+  setHistoryEnabled(value as boolean)
+}
+
+const handleGenerate = async (input: FormInput) => {
+  const result = generateSQL(input)
+  sqlResult.value = result
+
+  if (!historyEnabled.value) return
+
+  await saveHistoryItem({
+    id: crypto.randomUUID(),
+    sql: result.sql,
+    formattedSQL: result.formattedSQL,
+    operationType: result.operationType,
+    supportedDatabases: result.supportedDatabases,
+    createdAt: Date.now(),
+  })
+
+  historyListRef.value?.refresh()
 }
 </script>
 
@@ -132,24 +156,15 @@ const handleGenerate = (input: FormInput) => {
   color: var(--color-text-secondary);
 }
 
-.placeholder-box {
+.history-switch {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-  background: var(--color-bg-page);
-  border-radius: 6px;
-  color: var(--color-text-muted);
-  text-align: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-.placeholder-box p {
-  margin: 8px 0 0 0;
-  font-size: 13px;
-}
-
-.icon-muted {
+.switch-label {
+  font-size: 12px;
   color: var(--color-text-muted);
 }
 </style>

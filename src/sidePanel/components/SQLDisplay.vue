@@ -12,14 +12,24 @@
     <template v-else>
       <div class="sql-toolbar">
         <el-tag type="info" size="small">{{ result.operationType }}</el-tag>
-        <el-button
-          :icon="CopyDocument"
-          text
-          size="small"
-          @click="handleCopy"
-        >
-          复制
-        </el-button>
+        <div class="toolbar-actions">
+          <el-button
+            :icon="CopyDocument"
+            text
+            size="small"
+            @click="handleCopy"
+          >
+            复制
+          </el-button>
+          <el-button
+            :icon="Download"
+            text
+            size="small"
+            @click="handleExport"
+          >
+            导出
+          </el-button>
+        </div>
       </div>
       <pre class="sql-code" v-html="highlightedSQL" aria-label="生成的 SQL 语句" tabindex="0"></pre>
       <span class="sr-only" role="status" aria-live="polite">{{ copyStatus }}</span>
@@ -29,7 +39,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Document, CopyDocument } from '@element-plus/icons-vue'
+import { Document, CopyDocument, Download } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import type { SQLResult } from '../../types'
 
@@ -100,6 +110,18 @@ const handleCopy = async () => {
     ElMessage.error('复制失败，请手动复制')
   }
 }
+
+const handleExport = () => {
+  if (!props.result) return
+
+  const blob = new Blob([props.result.sql], { type: 'application/sql;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `query_${Date.now()}.sql`
+  link.click()
+  URL.revokeObjectURL(url)
+}
 </script>
 
 <style scoped>
@@ -133,6 +155,11 @@ const handleCopy = async () => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 4px;
 }
 
 .sql-code {
