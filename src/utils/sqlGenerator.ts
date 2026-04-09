@@ -1,6 +1,6 @@
-import type { FormInput, SQLResult, DatabaseType, WhereCondition } from '../types'
-
-const ALL_DATABASES: DatabaseType[] = ['mysql', 'postgresql', 'sqlserver', 'oracle']
+import type { FormInput, SQLResult, WhereCondition } from '../types'
+import { validateSQL } from './sqlValidator'
+import { checkDatabaseCompat } from './databaseCompat'
 
 /** 构建单个 WHERE 条件表达式 */
 const buildConditionExpression = (condition: WhereCondition): string => {
@@ -112,12 +112,15 @@ export const generateSQL = (input: FormInput): SQLResult => {
   const generate = generatorMap[input.operationType]
   const sql = generate(input)
 
+  const { isValid, error } = validateSQL(sql)
+  const supportedDatabases = checkDatabaseCompat(sql, input.operationType)
+
   return {
     sql,
-    // sql-formatter 待安装，暂时直接使用原始 SQL
     formattedSQL: sql,
-    supportedDatabases: [...ALL_DATABASES],
+    supportedDatabases,
     operationType: input.operationType,
-    isValid: true,
+    isValid,
+    validationError: error,
   }
 }

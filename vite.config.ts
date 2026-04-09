@@ -13,7 +13,7 @@ import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import { resolve } from 'path'
-import { readFileSync, writeFileSync, rmSync } from 'fs'
+import { readFileSync, writeFileSync, rmSync, existsSync, copyFileSync, unlinkSync } from 'fs'
 
 const targetBrowser = process.env.TARGET_BROWSER ?? 'chrome'
 const outDir = process.env.CUSTOM_OUT_DIR || `dist/${targetBrowser}`
@@ -41,6 +41,17 @@ export default defineConfig({
         writeFileSync(dest, html, 'utf-8')
         // 清理 Vite 保留的 src/ 目录结构
         rmSync(resolve(__dirname, `${outDir}/src`), { recursive: true, force: true })
+
+        // 将对应浏览器的 manifest 重命名为 manifest.json，删除多余的 manifest 文件
+        // safe-build.cjs 也有此逻辑，重复执行不影响结果
+        const browserManifest = resolve(__dirname, `${outDir}/manifest.${targetBrowser}.json`)
+        if (existsSync(browserManifest)) {
+          copyFileSync(browserManifest, resolve(__dirname, `${outDir}/manifest.json`))
+          for (const extra of ['manifest.chrome.json', 'manifest.firefox.json']) {
+            const extraPath = resolve(__dirname, `${outDir}/${extra}`)
+            if (existsSync(extraPath)) unlinkSync(extraPath)
+          }
+        }
       },
     },
   ],

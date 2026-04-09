@@ -9,11 +9,15 @@
     "build": "vue-tsc -b && npm run build:chrome && npm run build:firefox",
     "build:chrome": "cross-env TARGET_BROWSER=chrome node safe-build.cjs",
     "build:firefox": "cross-env TARGET_BROWSER=firefox node safe-build.cjs",
+    "build:direct": "vue-tsc -b && npm run build:direct:chrome && npm run build:direct:firefox",
+    "build:direct:chrome": "cross-env TARGET_BROWSER=chrome CUSTOM_OUT_DIR=dist/chrome vite build",
+    "build:direct:firefox": "cross-env TARGET_BROWSER=firefox CUSTOM_OUT_DIR=dist/firefox vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
     "element-plus": "^2.13.6",
+    "node-sql-parser": "^5.4.0",
     "pinia": "^3.0.4",
     "vue": "^3.5.30"
   },

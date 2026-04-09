@@ -31,7 +31,22 @@
           </el-button>
         </div>
       </div>
+
+      <!-- 验证错误提示 -->
+      <el-alert
+        v-if="!result.isValid"
+        type="error"
+        :title="result.validationError ?? '语法验证未通过'"
+        :closable="false"
+        show-icon
+        class="validation-alert"
+      />
+
       <pre class="sql-code" v-html="highlightedSQL" aria-label="生成的 SQL 语句" tabindex="0"></pre>
+
+      <!-- 数据库兼容性标签 -->
+      <DatabaseBadge :databases="result.supportedDatabases" class="compat-badges" />
+
       <span class="sr-only" role="status" aria-live="polite">{{ copyStatus }}</span>
     </template>
   </div>
@@ -41,6 +56,7 @@
 import { computed, ref } from 'vue'
 import { Document, CopyDocument, Download } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
+import DatabaseBadge from './DatabaseBadge.vue'
 import type { SQLResult } from '../../types'
 
 const props = defineProps<{
@@ -199,5 +215,13 @@ const handleExport = () => {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+.validation-alert {
+  margin-bottom: 8px;
+}
+
+.compat-badges {
+  margin-top: 8px;
 }
 </style>
